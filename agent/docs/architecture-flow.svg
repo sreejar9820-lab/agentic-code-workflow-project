@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820" role="img" aria-labelledby="title desc">
+  <title id="title">Agentic CLI Flow and Generated App Architecture</title>
+  <desc id="desc">Diagram showing how the Python agent reads a specification, plans work, writes into the existing boilerplate, validates output, retries failures, and produces a React car inventory app backed by Apollo and MSW.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#24324f" />
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#15213a" flood-opacity="0.14" />
+    </filter>
+    <style>
+      .page { fill: #f7f9fc; }
+      .title { fill: #17233f; font: 700 34px Arial, Helvetica, sans-serif; }
+      .subtitle { fill: #526179; font: 400 17px Arial, Helvetica, sans-serif; }
+      .lane-title { fill: #ffffff; font: 700 19px Arial, Helvetica, sans-serif; }
+      .lane-agent { fill: #263a63; }
+      .lane-app { fill: #0f6b63; }
+      .box { fill: #ffffff; stroke: #c8d1df; stroke-width: 1.5; rx: 8; filter: url(#shadow); }
+      .box-agent { stroke: #91a6ce; }
+      .box-app { stroke: #7bb8ae; }
+      .box-validate { fill: #fff8ed; stroke: #e1b36f; }
+      .box-output { fill: #eff8f6; stroke: #75b7ac; }
+      .box-error { fill: #fff1f1; stroke: #d98989; }
+      .node-title { fill: #17233f; font: 700 17px Arial, Helvetica, sans-serif; }
+      .node-text { fill: #46546b; font: 400 14px Arial, Helvetica, sans-serif; }
+      .small { fill: #526179; font: 400 12px Arial, Helvetica, sans-serif; }
+      .arrow { fill: none; stroke: #24324f; stroke-width: 2.4; marker-end: url(#arrow); }
+      .arrow-soft { fill: none; stroke: #5c6f8e; stroke-width: 2; stroke-dasharray: 7 7; marker-end: url(#arrow); }
+      .divider { stroke: #d8e0eb; stroke-width: 1.5; stroke-dasharray: 8 8; }
+      .pill { fill: #eef2f8; stroke: #c8d1df; rx: 8; }
+      .pill-text { fill: #24324f; font: 700 12px Arial, Helvetica, sans-serif; }
+    </style>
+  </defs>
+
+  <rect class="page" width="1280" height="820" />
+
+  <text x="70" y="64" class="title">Agentic CLI Flow and Generated App Architecture</text>
+  <text x="70" y="96" class="subtitle">The Python workflow writes a natural-language spec into the existing React + TypeScript boilerplate.</text>
+
+  <rect x="70" y="128" width="1140" height="48" rx="8" class="lane-agent" />
+  <text x="92" y="159" class="lane-title">1. Agentic generation loop</text>
+
+  <rect x="92" y="210" width="190" height="96" class="box box-agent" />
+  <text x="112" y="241" class="node-title">Spec input</text>
+  <text x="112" y="266" class="node-text">Text file or inline</text>
+  <text x="112" y="287" class="node-text">product request</text>
+
+  <rect x="332" y="210" width="190" height="96" class="box box-agent" />
+  <text x="352" y="241" class="node-title">Planner</text>
+  <text x="352" y="266" class="node-text">Infers features</text>
+  <text x="352" y="287" class="node-text">and ordered tasks</text>
+
+  <rect x="572" y="210" width="190" height="96" class="box box-agent" />
+  <text x="592" y="241" class="node-title">FileTool</text>
+  <text x="592" y="266" class="node-text">Inspects existing</text>
+  <text x="592" y="287" class="node-text">boilerplate target</text>
+
+  <rect x="812" y="210" width="190" height="96" class="box box-agent" />
+  <text x="832" y="241" class="node-title">Generator</text>
+  <text x="832" y="266" class="node-text">Writes hooks, UI,</text>
+  <text x="832" y="287" class="node-text">tests, and docs</text>
+
+  <rect x="1032" y="210" width="158" height="96" class="box box-output" />
+  <text x="1052" y="241" class="node-title">Boilerplate app</text>
+  <text x="1052" y="266" class="node-text">Updated in place</text>
+  <text x="1052" y="287" class="node-text">and runnable</text>
+
+  <path d="M 282 258 L 322 258" class="arrow" />
+  <path d="M 522 258 L 562 258" class="arrow" />
+  <path d="M 762 258 L 802 258" class="arrow" />
+  <path d="M 1002 258 L 1022 258" class="arrow" />
+
+  <rect x="438" y="350" width="230" height="104" class="box box-validate" />
+  <text x="458" y="381" class="node-title">ShellTool validation</text>
+  <text x="458" y="406" class="node-text">npm install</text>
+  <text x="458" y="427" class="node-text">typecheck, test, build</text>
+
+  <rect x="720" y="350" width="230" height="104" class="box box-error" />
+  <text x="740" y="381" class="node-title">Retry remediator</text>
+  <text x="740" y="406" class="node-text">Reads command output</text>
+  <text x="740" y="427" class="node-text">and rewrites known fixes</text>
+
+  <path d="M 1111 306 C 1111 340 988 342 950 371" class="arrow" />
+  <path d="M 720 402 L 678 402" class="arrow" />
+  <path d="M 668 374 C 716 330 783 324 855 306" class="arrow-soft" />
+  <text x="704" y="326" class="small">retry once on failure</text>
+
+  <rect x="92" y="362" width="270" height="80" class="box box-output" />
+  <text x="112" y="392" class="node-title">Generated evidence</text>
+  <text x="112" y="417" class="node-text">AGENT_PLAN.md, SPEC.md,</text>
+  <text x="112" y="438" class="node-text">VALIDATION.md</text>
+
+  <path d="M 427 306 C 396 352 386 382 372 402" class="arrow-soft" />
+
+  <line x1="70" y1="492" x2="1210" y2="492" class="divider" />
+
+  <rect x="70" y="524" width="1140" height="48" rx="8" class="lane-app" />
+  <text x="92" y="555" class="lane-title">2. Generated React app architecture</text>
+
+  <rect x="92" y="616" width="178" height="96" class="box box-app" />
+  <text x="112" y="647" class="node-title">main.tsx</text>
+  <text x="112" y="672" class="node-text">ApolloProvider</text>
+  <text x="112" y="693" class="node-text">ThemeProvider + MSW</text>
+
+  <rect x="318" y="616" width="178" height="96" class="box box-app" />
+  <text x="338" y="647" class="node-title">CarInventory</text>
+  <text x="338" y="672" class="node-text">Page composition</text>
+  <text x="338" y="693" class="node-text">loading + errors</text>
+
+  <rect x="544" y="594" width="178" height="80" class="box box-app" />
+  <text x="564" y="625" class="node-title">useCars</text>
+  <text x="564" y="650" class="node-text">GetCars + AddCar</text>
+
+  <rect x="544" y="702" width="178" height="80" class="box box-app" />
+  <text x="564" y="733" class="node-title">useCarFilters</text>
+  <text x="564" y="758" class="node-text">Search, year, sort</text>
+
+  <rect x="770" y="594" width="178" height="80" class="box box-app" />
+  <text x="790" y="625" class="node-title">MSW GraphQL</text>
+  <text x="790" y="650" class="node-text">Mock API handlers</text>
+
+  <rect x="770" y="702" width="178" height="80" class="box box-app" />
+  <text x="790" y="733" class="node-title">Components</text>
+  <text x="790" y="758" class="node-text">Cards, filters, form</text>
+
+  <rect x="996" y="616" width="178" height="96" class="box box-app" />
+  <text x="1016" y="647" class="node-title">Vitest suite</text>
+  <text x="1016" y="672" class="node-text">Card, form, filter</text>
+  <text x="1016" y="693" class="node-text">behavior checks</text>
+
+  <path d="M 270 664 L 308 664" class="arrow" />
+  <path d="M 496 648 L 534 636" class="arrow" />
+  <path d="M 496 682 L 534 735" class="arrow" />
+  <path d="M 722 634 L 760 634" class="arrow" />
+  <path d="M 722 742 L 760 742" class="arrow" />
+  <path d="M 948 742 C 980 735 996 706 1002 681" class="arrow-soft" />
+
+  <rect x="93" y="750" width="130" height="32" class="pill" />
+  <text x="111" y="771" class="pill-text">Apollo Client</text>
+  <rect x="237" y="750" width="105" height="32" class="pill" />
+  <text x="257" y="771" class="pill-text">Material UI</text>
+  <rect x="356" y="750" width="86" height="32" class="pill" />
+  <text x="380" y="771" class="pill-text">MSW</text>
+</svg>
